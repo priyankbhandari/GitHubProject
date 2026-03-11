@@ -1,0 +1,610 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --saffron:    #e07b39;
+  --saffron-dk: #c4612a;
+  --gold:       #d4a017;
+  --cream:      #fdf6e3;
+  --cream-dk:   #f5e9c8;
+  --ink:        #2c1810;
+  --ink-lt:     #5c3d2e;
+  --muted:      #8a7060;
+  --white:      #ffffff;
+  --radius:     12px;
+  --shadow:     0 2px 12px rgba(44,24,16,0.10);
+  --shadow-lg:  0 8px 32px rgba(44,24,16,0.16);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+#root { min-height: 100vh; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--saffron);
+  color: var(--white);
+}
+.btn-primary:hover:not(:disabled) { background: var(--saffron-dk); }
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-bottom: 24px;
+  transition: color 0.2s;
+}
+.back-btn:hover { color: var(--ink); }
+
+/* ===== LOGIN SCREEN ===== */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2c1810 0%, #5c3d2e 100%);
+  padding: 24px;
+}
+
+.login-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 48px 40px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.login-logo { font-size: 3rem; margin-bottom: 8px; }
+
+.login-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+}
+
+.login-form { display: flex; flex-direction: column; gap: 12px; }
+
+.login-input {
+  padding: 12px 16px;
+  border: 2px solid var(--cream-dk);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--white);
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.login-input:focus { outline: none; border-color: var(--saffron); }
+
+.login-error { color: #c0392b; font-size: 0.875rem; }
+
+.login-note {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard { min-height: 100vh; display: flex; flex-direction: column; }
+
+.dashboard-header {
+  background: var(--ink);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.header-logo { font-size: 1.4rem; }
+.header-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.header-username {
+  color: var(--saffron);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.dashboard-main {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 40px 24px;
+}
+
+/* ===== PROFILE SECTION ===== */
+.profile-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-level-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.badge-level {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.badge-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--saffron);
+}
+
+.badge-meaning {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.progress-summary {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ===== XP BAR ===== */
+.xp-bar-container { display: flex; flex-direction: column; gap: 8px; }
+
+.xp-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.xp-level-badge { font-weight: 600; color: var(--ink); }
+.xp-level-meaning { font-weight: 400; color: var(--muted); margin-left: 4px; }
+
+.xp-count { color: var(--muted); }
+.xp-next { font-size: 0.8rem; }
+
+.xp-bar-track {
+  height: 10px;
+  background: var(--cream-dk);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--saffron) 0%, var(--gold) 100%);
+  border-radius: 5px;
+  transition: width 0.6s ease;
+}
+
+/* ===== LESSONS GRID ===== */
+.section-heading {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.lesson-card {
+  background: var(--white);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--saffron);
+}
+.lesson-card--completed { background: #fefaf4; }
+
+.lesson-card-school {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.lesson-card-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.lesson-card-term {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.lesson-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.lesson-card-xp {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--saffron);
+}
+
+.lesson-card-done {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #27ae60;
+}
+
+/* ===== LESSON VIEW ===== */
+.lesson-view {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 40px 24px;
+}
+
+.lesson-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.lesson-school-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--saffron);
+  background: rgba(224,123,57,0.12);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.lesson-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.lesson-term-block {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.lesson-sanskrit {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--saffron);
+}
+
+.lesson-meaning {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.lesson-quote {
+  border-left: 3px solid var(--saffron);
+  padding: 16px 20px;
+  background: var(--white);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.lesson-quote p {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.lesson-quote cite {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.lesson-divider {
+  height: 1px;
+  background: var(--cream-dk);
+  margin: 28px 0;
+}
+
+.lesson-life-heading {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.lesson-life-text {
+  font-size: 1.05rem;
+  color: var(--ink-lt);
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+
+.lesson-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lesson-xp-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.lesson-xp-note strong { color: var(--saffron); }
+
+/* ===== QUIZ ===== */
+.quiz-view {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 40px 24px;
+}
+
+.quiz-container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.quiz-submitting {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--muted);
+  padding: 80px 0;
+}
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.quiz-progress-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.quiz-progress-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.quiz-progress-dot {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--cream-dk);
+  transition: background 0.3s;
+}
+.quiz-progress-dot.done    { background: var(--saffron); }
+.quiz-progress-dot.active  { background: var(--gold); }
+
+.quiz-school-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.quiz-question {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 28px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 2px solid var(--cream-dk);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transition: border-color 0.18s, background 0.18s;
+}
+.quiz-option:hover { border-color: var(--saffron); }
+.quiz-option--selected {
+  border-color: var(--saffron);
+  background: rgba(224,123,57,0.07);
+}
+
+.quiz-option-label {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cream-dk);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.quiz-option--selected .quiz-option-label {
+  background: var(--saffron);
+  color: var(--white);
+}
+
+.quiz-option-text { line-height: 1.5; }
+
+.quiz-actions { display: flex; justify-content: flex-end; }
+
+/* ===== RESULT SCREEN ===== */
+.result-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2c1810 0%, #5c3d2e 100%);
+  padding: 24px;
+}
+
+.result-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 48px 40px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.result-icon { font-size: 3rem; }
+
+.result-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.result-message { font-size: 0.95rem; color: var(--muted); }
+
+.result-xp {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--saffron);
+}
+
+.result-score {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.result-levelup {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  color: var(--white);
+  border-radius: 10px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.result-levelup span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.result-levelup strong { font-family: 'Crimson Pro', serif; font-size: 1.8rem; font-weight: 600; }
+.result-levelup em { font-size: 0.9rem; font-style: normal; opacity: 0.85; }
+
+.result-xp-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .dashboard-header { padding: 0 16px; }
+  .dashboard-main { padding: 24px 16px; }
+  .profile-section { padding: 20px; }
+  .lesson-title { font-size: 1.8rem; }
+  .login-card { padding: 36px 24px; }
+  .result-card { padding: 36px 24px; }
+}

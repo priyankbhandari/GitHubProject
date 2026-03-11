@@ -1,0 +1,6 @@
+node_modules/
+backend/philosophy.db
+backend/philosophy.db-shm
+backend/philosophy.db-wal
+frontend/dist/
+.env
